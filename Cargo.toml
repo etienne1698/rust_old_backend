@@ -1,0 +1,82 @@
+[workspace]
+
+resolver = "2"
+members = [
+    ".",
+    "auth",
+    "cli",
+    "common",
+    "migration",
+    "models",
+    "modules/*",
+]
+
+[workspace.dependencies]
+axum = "0.8.1"
+bcrypt = "0.17.0"
+chrono = "0.4.39"
+dotenvy = "0.15.7"
+redis = { version = "0.29.0", features = ["tokio-comp", "connection-manager"] }
+sea-orm = { version = "1.1.6", features = [
+    "sqlx-mysql",
+    "runtime-tokio-native-tls",
+    "macros",
+] }
+serde = "1.0.217"
+serde_json = "1.0.135"
+thiserror = "2.0.11"
+tokio = { version = "1.43.0", features = ["rt-multi-thread"] }
+utoipa = { version = "5.3.1", features = ["chrono"] }
+utoipa-axum = "0.2.0"
+utoipa-swagger-ui = { version = "9.0.0", features = ["axum"] }
+validator = { version = "0.20", features = ["derive"] }
+tower = "0.5.2"
+tower-http = { version = "0.6.2", features = ["cors"] }
+http = "1.2.0"
+axum-extra = { version = "0.10.0", features = ["cookie-private"] }
+rand = "0.9.0"
+base64 = "0.22.1"
+reqwest = { version = "0.12.12", features = ["json"] }
+maud = "0.27.0"
+uuid = { version = "1.15.1", features = ["v4"] }
+async-stripe = { version = "0.40.0", features = ["runtime-tokio-hyper"] }
+
+
+[package]
+
+name = "app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = { workspace = true }
+bcrypt = { workspace = true }
+chrono = { workspace = true }
+dotenvy = { workspace = true }
+http = { workspace = true }
+redis = { workspace = true }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+utoipa = { workspace = true }
+utoipa-axum = { workspace = true }
+utoipa-swagger-ui = { workspace = true }
+validator = { workspace = true }
+axum-extra = { workspace = true }
+rand = { workspace = true }
+base64 = { workspace = true }
+
+common = { path = "./common" }
+models = { path = "./models" }
+auth = { path = "./auth" }
+
+module_events = { path = "./modules/events" }
+module_bookings = { path = "./modules/bookings" }
+module_products = { path = "./modules/products" }
+module_workspaces = { path = "./modules/workspaces" }
+module_booking_process = { path = "./modules/booking_process" }
+module_subscription = { path = "./modules/subscription" }

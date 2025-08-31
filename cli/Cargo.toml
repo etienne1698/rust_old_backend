@@ -1,0 +1,12 @@
+[package]
+name = "cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+clap = { version = "4.5.26", features = ["derive", "cargo"] }
+prettyplease = "0.2.29"
+quote = "1.0.38"
+regex = "1.11.1"
+syn = "2.0.96"
+ucfirst = "0.3.0"
